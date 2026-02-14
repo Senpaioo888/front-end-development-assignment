@@ -1,0 +1,155 @@
+/* Custom Properties & Animations */
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --primary-grad: linear-gradient(45deg, #6366f1, #a855f7);
+    --secondary-grad: linear-gradient(45deg, #f43f5e, #fb923c);
+    --success-grad: linear-gradient(45deg, #10b981, #3b82f6);
+    --dark-grad: linear-gradient(45deg, #1e293b, #334155);
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }    to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    color: #334155;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Typography with Color */
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    background: var(--primary-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+}h2 {
+    color: #475569;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 50%; height: 4px;
+    background: var(--secondary-grad);
+    border-radius: 10px;
+}
+
+/* Form Styling with Glow Effects */
+#eventForm {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    border: 1px solid white;
+    transition: var(--transition);
+}
+
+#eventForm:hover {
+    box-shadow: 0 25px 30px -5px rgba(99, 102, 241, 0.2);
+}
+
+input, select, textarea {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    transition: var(--transition);
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    transform: scale(1.01);
+}
+
+/* Ultra-Colorful Buttons */
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+button[type="submit"] { background: var(--primary-grad); width: 100%; }
+#clearAllBtn { background: var(--secondary-grad); }
+#addSampleBtn { background: var(--success-grad); }
+
+/* Event Cards Grid */
+#eventContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;    animation: fadeIn 0.8s ease-out;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    border: 3px dashed #cbd5e1;
+    text-align: center;
+    color: #94a3b8;
+    transition: var(--transition);
+}
+
+/* Interactive Demo Content */
+#demoContent {
+    background: var(--dark-grad);
+    color: #00f2fe;
+    padding: 3rem;
+    border-radius: 24px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+#demoContent:hover {
+    border-color: #00f2fe;
+    transform: perspective(1000px) rotateX(5deg);
+}
+
+/* Category-specific colors (simulated via CSS) */
+select option[value="Conference"] { color: #6366f1; }
+select option[value="Social"] { color: #ec4899; }
+
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+    margin: 4rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    #eventForm { padding: 1.5rem; }
+    button { width: 100%; margin-bottom: 10px; }
+}
